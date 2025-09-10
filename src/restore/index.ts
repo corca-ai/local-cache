@@ -56,7 +56,10 @@ async function run(): Promise<void> {
 
       core.debug(ln.stdout)
       if (ln.stderr) core.error(ln.stderr)
-      if (!ln.stderr) core.info(`Cache restored with key ${key}`)
+      if (!ln.stderr) {
+        await exec(`touch ${cachePath}`)
+        core.info(`Cache restored with key ${key}`)
+      }
     } else {
       core.info(`Cache not found for ${key}`)
     }
